@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE Troubleshooting Decision Tree: My Method | David Audhasse Reouda</title><link rel="stylesheet" href="../style.css"></head>
+<body><header><p class="eyebrow">TROUBLESHOOTING METHODOLOGY • OCT 27 2026</p><h1 style="font-size:clamp(1.8rem,5vw,3rem)">ACE Troubleshooting Decision Tree: My Method</h1><p>David Audhasse Reouda • CIT 205 Portfolio</p>
+<nav><a href="../index.html">Portfolio home</a><a href="../index.html#artifacts">All artifacts</a></nav></header>
+<main>
+<section><h2>Summary</h2>
+<p><strong>Context:</strong> We were asked to build our own troubleshooting method instead of just following one. My idea is simple: I don't guess. I look first.</p>
+<p><strong>Action:</strong> I made a 7-step method with a decision flow, then tested it on a practice case where a user could not log in.</p>
+<p><strong>Evidence:</strong> The decision tree and steps below, from my methodology paper.</p>
+<p><strong>Result / Reflection:</strong> What I see is a fact. What I think is only a guess until I test it. My method works best when the problem is there all the time. If it comes and goes I can miss it, so next time I would watch it over time and check the logs.</p>
+<p><strong>Skills Demonstrated:</strong> Troubleshooting, decision making, safe testing, escalation, documentation.</p>
+</section><section><h2>Decision Tree</h2>
+<svg viewBox="0 0 560 640" style="width:100%;max-width:560px;font-family:system-ui;font-size:13px" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2580b7"/></marker></defs>
+<g fill="#fff" stroke="#2580b7" stroke-width="1.5">
+<rect x="180" y="10" width="200" height="36" rx="8"/><rect x="180" y="76" width="200" height="36" rx="8"/>
+<rect x="180" y="142" width="200" height="36" rx="8"/><rect x="180" y="208" width="200" height="36" rx="8"/>
+<rect x="180" y="274" width="200" height="40" rx="8"/><rect x="390" y="274" width="160" height="40" rx="8"/>
+<rect x="180" y="344" width="200" height="40" rx="8"/><rect x="390" y="344" width="160" height="40" rx="8"/>
+<rect x="180" y="414" width="200" height="36" rx="8"/><rect x="180" y="480" width="200" height="36" rx="8"/>
+<rect x="180" y="546" width="200" height="40" rx="8" fill="#e6f1f8"/></g>
+<g text-anchor="middle" fill="#1c3044">
+<text x="280" y="33">1. Hear It Out</text><text x="280" y="99">2. Check Who Is Affected</text>
+<text x="280" y="165">3. Split Facts from Guesses</text><text x="280" y="231">4. Test Without Touching</text>
+<text x="280" y="298">Theory confirmed?</text><text x="470" y="292">No: next guess.</text><text x="470" y="307">3 failed: escalate</text>
+<text x="280" y="368">Fix within my role?</text><text x="470" y="362">No: escalate</text><text x="470" y="377">with evidence</text>
+<text x="280" y="437">5. Fix with an undo plan</text><text x="280" y="503">6. Prove It Works</text>
+<text x="280" y="565">7. Leave a Trail,</text><text x="280" y="580">close ticket</text></g>
+<g stroke="#2580b7" stroke-width="1.5" marker-end="url(#a)">
+<line x1="280" y1="46" x2="280" y2="74"/><line x1="280" y1="112" x2="280" y2="140"/><line x1="280" y1="178" x2="280" y2="206"/>
+<line x1="280" y1="244" x2="280" y2="272"/><line x1="380" y1="294" x2="388" y2="294"/><line x1="280" y1="314" x2="280" y2="342"/>
+<line x1="380" y1="364" x2="388" y2="364"/><line x1="280" y1="384" x2="280" y2="412"/><line x1="280" y1="450" x2="280" y2="478"/>
+<line x1="280" y1="516" x2="280" y2="544"/></g>
+<text x="290" y="333" fill="#64707a">yes</text><text x="290" y="403" fill="#64707a">yes</text>
+<text x="20" y="620" fill="#64707a">If it is not fixed for everyone after step 6, go back to step 2 with the new facts.</text>
+</svg>
+</section><section><h2>The 7 Steps</h2>
+<ol>
+<li><strong>Hear It Out.</strong> Ask what they were doing, what they see, when it started, and what changed.</li>
+<li><strong>Check Who Is Affected.</strong> Many affected means look at what they share. One affected means look at its own path.</li>
+<li><strong>Split Facts from Guesses.</strong> Two columns, facts and guesses. Rank the guesses from most likely and easiest to check.</li>
+<li><strong>Test Without Touching.</strong> Least invasive test first: lights, ipconfig or ping, logs, compare with a working device. Ask before touching a user's device. Never delete or change their data to test a theory.</li>
+<li><strong>Fix or Hand Off.</strong> If the fix is in my role, apply it with a way to undo it. If not, escalate with the facts, tests, and my leading theory.</li>
+<li><strong>Prove It Works.</strong> Repeat the action that failed, check every affected device, and have the user confirm.</li>
+<li><strong>Leave a Trail.</strong> Document the ticket, tell the user what happened in plain language, and decide if a knowledge article is needed.</li></ol>
+</section><section><h2>Practice Case: User Cannot Log In</h2>
+<p>This case is hypothetical. Only one user was affected, on more than one computer, so I focused on her account. My guesses were Caps Lock, a locked account, or an expired password. Caps Lock was off, so I ruled it out. The admin tool showed the account locked after too many wrong tries, and the password was changed last week, so it was not expired. I verified her identity with the company ID check, unlocked the account, and did not touch anything else. She logged in, opened her email and a shared file, and confirmed she could work. If it locks again right away, I escalate to security.</p>
+</section>
+</main><footer><p>Public-safe version. All ticket people and systems are fictional or anonymized. No passwords, IP addresses, or private data are published.</p></footer></body></html>
