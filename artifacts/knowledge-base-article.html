@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowledge Article: ACE Standard Workstation Reference | David Audhasse Reouda</title><link rel="stylesheet" href="../style.css"></head>
+<body><header><p class="eyebrow">KNOWLEDGE BASE • PULL REQUEST #11 • VERSION 0.2</p><h1 style="font-size:clamp(1.8rem,5vw,3rem)">Knowledge Article: ACE Standard Workstation Reference</h1><p>David Audhasse Reouda • CIT 205 Portfolio</p>
+<nav><a href="../index.html">Portfolio home</a><a href="../index.html#artifacts">All artifacts</a></nav></header>
+<main>
+<section><h2>Summary</h2>
+<p><strong>Context:</strong> During a support call, the team did not know what kind of workstation the user had, which led to unnecessary troubleshooting.</p>
+<p><strong>Action:</strong> I wrote a reference article so any technician can confirm a workstation matches the ACE standard before troubleshooting. I validated the values on a real classroom computer and submitted the article as a pull request.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/student-operated-technology-ecosystem/CIT-205-classroom/pull/11">Pull request #11 in the class repository</a> and the article summary below.</p>
+<p><strong>Result / Reflection:</strong> My draft listed a fixed IP address, but validation showed a different one. I corrected the article to say the address is assigned automatically. I learned to always verify on the real machine before documenting.</p>
+<p><strong>Skills Demonstrated:</strong> Knowledge base writing, workstation validation, command-line tools, Markdown, GitHub.</p>
+</section><section><h2>Expected Standard, Verified on One Unit</h2>
+<table style="width:100%;border-collapse:collapse">
+<tr><td><strong>Computer</strong></td><td>Dell Inspiron 5558 laptop</td></tr>
+<tr><td><strong>Operating system</strong></td><td>Windows 11 Pro, version 24H2</td></tr>
+<tr><td><strong>Processor</strong></td><td>Intel Core i5-5200U, 2.20 GHz</td></tr>
+<tr><td><strong>Memory</strong></td><td>16 GB DDR3</td></tr>
+<tr><td><strong>Storage</strong></td><td>1 TB drive, Windows shows about 932 GB, which is normal</td></tr>
+<tr><td><strong>Network</strong></td><td>Wi-Fi, address assigned automatically by DHCP</td></tr>
+<tr><td><strong>Power and peripherals</strong></td><td>Charger, external monitor and mouse. Seen on one unit, needs faculty review.</td></tr>
+</table>
+</section><section><h2>Steps</h2>
+<ol><li>Open Settings, System, About. Compare model, processor, and RAM to the table.</li><li>Press Windows + R, type winver. Expect Windows 11 Pro 24H2.</li><li>Open File Explorer, This PC. A 1 TB drive shows as about 932 GB.</li><li>Run ipconfig. Confirm the Wi-Fi adapter has an address, subnet mask, and gateway. An address starting with 169.254 means no address from the network. Escalate.</li><li>Check the charger, monitor, and mouse.</li><li>Record any difference before continuing.</li></ol>
+</section><section><h2>Stop and Escalate</h2>
+<p>Escalate when the workstation does not match and you do not know which is correct, a fix needs admin rights, BIOS, or hardware changes, there is no network address after basic checks, or private data would need to be accessed.</p>
+</section>
+</main><footer><p>Public-safe version. All ticket people and systems are fictional or anonymized. No passwords, IP addresses, or private data are published.</p></footer></body></html>
